@@ -25,7 +25,7 @@ Tested on Raspberry Pi (Debian Trixie, 32-bit `armhf`), and works on any modern 
 
 ## Screenshots
 
-*(Add your screenshots here)*
+<img width="1920" height="1080" alt="vdl2-pi" src="https://github.com/user-attachments/assets/66c0860d-c442-4ca5-84b6-1c925f77c72a" />
 
 ---
 
