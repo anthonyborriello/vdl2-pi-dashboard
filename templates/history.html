@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VDL2 History</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div id="loading">LOADING&hellip;</div>
+
+<header>
+  <a class="logo" href="/">VDL<span>2</span></a>
+  <a class="nav-link" href="/">LIVE</a>
+  <a class="nav-link active" href="/history">HISTORY</a>
+  <div class="spacer"></div>
+  <div id="db-count" style="font-family:Rajdhani,sans-serif;font-size:12px;color:var(--dim)">DB: — rows</div>
+</header>
+
+<div class="filters">
+  <div class="filter-group">
+    <span class="filter-label">SRC</span>
+    <input type="text" id="f-src" placeholder="e.g. 4CA1B2">
+  </div>
+
+  <div class="filter-group">
+    <span class="filter-label">DST</span>
+    <input type="text" id="f-dst" placeholder="e.g. 270606">
+  </div>
+
+  <div class="filter-group">
+    <span class="filter-label">Reg</span>
+    <input type="text" id="f-reg" placeholder="e.g. I-BIXM">
+  </div>
+
+  <div class="filter-group">
+    <span class="filter-label">Flight</span>
+    <input type="text" id="f-flight" placeholder="e.g. ITY123">
+  </div>
+
+  <div class="filter-group">
+    <span class="filter-label">Text</span>
+    <input type="text" id="f-text" placeholder="e.g. CLIMB / LIRF" style="width:140px">
+  </div>
+
+  <div class="filter-group">
+    <span class="filter-label">Direction</span>
+    <select id="f-dir">
+      <option value="">All</option>
+      <option value="aa">Air → Air</option>
+      <option value="ag">Air → Ground</option>
+      <option value="ga">Ground → Air</option>
+      <option value="gg">Ground → Ground</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <span class="filter-label">Mode</span>
+    <select id="f-mode">
+      <option value="">All</option>
+      <option>ACARS</option>
+      <option>CPDLC</option>
+      <option>ADSC</option>
+      <option>CM</option>
+      <option>X25</option>
+      <option>XID</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <span class="filter-label">Freq</span>
+    <select id="f-freq">
+      <option value="">All</option>
+      <option value="136725000">136.725</option>
+      <option value="136775000">136.775</option>
+      <option value="136825000">136.825</option>
+      <option value="136875000">136.875</option>
+      <option value="136975000">136.975</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <span class="filter-label">From</span>
+    <input type="date" id="f-from">
+  </div>
+
+  <div class="filter-group">
+    <span class="filter-label">To</span>
+    <input type="date" id="f-to">
+  </div>
+
+  <label class="chk-wrap">
+    <input type="checkbox" id="f-hasmsg">
+    <span class="filter-label">Has message text</span>
+  </label>
+
+  <button class="btn btn-search" onclick="search(1)">SEARCH</button>
+  <button class="btn btn-reset"  onclick="resetFilters()">RESET</button>
+
+  <div class="filter-group" style="margin-left:4px">
+    <span class="filter-label">Sort</span>
+    <select id="f-order" onchange="search(1)">
+      <option value="desc">Newest first</option>
+      <option value="asc">Oldest first</option>
+    </select>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr>
+      <th></th><th>Time</th><th>Freq</th><th>SRC</th><th>DST</th>
+      <th>Type</th><th>Mode</th><th>Label</th><th>Reg</th><th>Flight</th><th>Sig</th><th>Message</th>
+    </tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+</div>
+
+<div class="pagination">
+  <button class="page-btn" id="btn-prev" onclick="changePage(-1)">&#8592; PREV</button>
+  <span class="page-info" id="page-info">—</span>
+  <button class="page-btn" id="btn-next" onclick="changePage(+1)">NEXT &#8594;</button>
+</div>
+
+<footer>
+  <div style="color:var(--purple)">136.725</div>
+  <div style="color:var(--accent2)">136.775</div>
+  <div style="color:var(--purple)">136.825</div>
+  <div style="color:var(--accent2)">136.875</div>
+  <div style="color:var(--accent)">136.975</div>
+  <div style="margin-left:auto">VDL2 Monitor &mdash; history DB</div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/shared.js') }}"></script>
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+</body>
+</html>

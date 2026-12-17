@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VDL2 Live</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">VDL<span>2</span></a>
+  <a class="nav-link active" href="/">LIVE</a>
+  <a class="nav-link" href="/history">HISTORY</a>
+  <div class="spacer"></div>
+  <div class="mode-filters">
+    <button class="mode-btn mode-btn-acars" data-mode="ACARS" onclick="toggleMode(this)">ACARS</button>
+    <button class="mode-btn mode-btn-cpdlc" data-mode="CPDLC" onclick="toggleMode(this)">CPDLC</button>
+    <button class="mode-btn mode-btn-adsc"  data-mode="ADSC"  onclick="toggleMode(this)">ADS-C</button>
+    <button class="mode-btn mode-btn-cm"    data-mode="CM"    onclick="toggleMode(this)">CM</button>
+    <button class="mode-btn mode-btn-x25"   data-mode="X25"   onclick="toggleMode(this)">X.25</button>
+    <button class="mode-btn mode-btn-xid"   data-mode="XID"   onclick="toggleMode(this)">XID</button>
+    <button class="mode-btn mode-btn-notag" data-mode="NOTAG" onclick="toggleMode(this)">NO TAG</button>
+  </div>
+  <div class="spacer"></div>
+  <button class="mode-btn mode-btn-hasmsg inactive" id="btn-hasmsg" onclick="toggleHasMsg(this)">HAS MSG</button>
+  <div class="spacer"></div>
+  <div id="status"><div id="dot"></div>&nbsp;<span id="slabel">CONNECTING</span></div>
+  <div id="count">0 MSG</div>
+</header>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr>
+      <th></th><th>Time</th><th>Freq</th><th>SRC</th><th>DST</th>
+      <th>Type</th><th>Mode</th><th>Label</th><th>Reg</th><th>Flight</th><th>Sig</th><th>Message</th>
+    </tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+</div>
+
+<footer>
+  <div style="color:var(--purple)">136.725</div>
+  <div style="color:var(--accent2)">136.775</div>
+  <div style="color:var(--purple)">136.825</div>
+  <div style="color:var(--accent2)">136.875</div>
+  <div style="color:var(--accent)">136.975</div>
+  <div style="margin-left:auto">VDL2 Monitor &mdash; live SSE</div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/shared.js') }}"></script>
+<script src="{{ url_for('static', filename='js/live.js') }}"></script>
+</body>
+</html>

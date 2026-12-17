@@ -1,0 +1,13 @@
+vdl2_db/
+vdl2_db.bak/
+*.db
+*.db-wal
+*.db-shm
+*.sqb
+VDL2_Ground_Stations.txt
+*.log
+*.bak
+__pycache__/
+*.py[cod]
+.venv/
+venv/
