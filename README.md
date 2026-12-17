@@ -71,7 +71,22 @@ Any RTL-SDR compatible dongle will work. All 5 European VDL2 channels (`136.725`
 
 ```bash
 sudo apt update
-sudo apt install -y git python3-flask rtl-sdr
+sudo apt install -y git python3-flask rtl-sdr curl wget xz-utils
+```
+
+### Test the RTL-SDR dongle
+
+Unplug and replug the dongle (or reboot), then run:
+
+```bash
+rtl_test -t
+```
+
+The dongle should be detected. If it is reported as busy or cannot be claimed, the kernel DVB-T driver is probably holding it. Blacklist it and reboot:
+
+```bash
+echo 'blacklist dvb_usb_rtl28xxu' | sudo tee /etc/modprobe.d/blacklist-rtl.conf
+sudo reboot
 ```
 
 ### 1. `libacars`
@@ -132,7 +147,7 @@ cd vdl2
 
 **VDL2 Ground Stations (`VDL2_Ground_Stations.txt`):**
 ```bash
-curl -sL https://raw.githubusercontent.com/xoolive/datalink/main/VDL2_Ground_Stations.txt -o VDL2_Ground_Stations.txt
+curl -fsSL https://raw.githubusercontent.com/xoolive/datalink/main/VDL2_Ground_Stations.txt -o VDL2_Ground_Stations.txt
 ```
 
 **BaseStation Aircraft Database (`BaseStation.sqb`):**
@@ -188,7 +203,11 @@ Then open your browser at:
 http://<your-pi-ip>:5000
 ```
 
+> **Security:** the dashboard has no authentication and listens on all interfaces. Use it on your local network only and do not expose port `5000` to the Internet.
+
 ### Running as a `systemd` service
+
+> **Note:** the examples below (`systemd` and `crontab`) use the user `pi`. Replace `pi` and `/home/pi` with your own username and home directory (check with `whoami` and `echo $HOME`).
 
 Create the service file:
 
