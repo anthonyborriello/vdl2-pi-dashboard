@@ -69,52 +69,52 @@ Any RTL-SDR compatible dongle will work. All 5 European VDL2 channels (`136.725`
 
 ### System dependencies
 
-~~bash
+```bash
 sudo apt update
 sudo apt install -y git python3-flask rtl-sdr
-~~
+```
 
 ### 1. `libacars`
 
 `libacars` must be installed **before** compiling `dumpvdl2`. It provides full decoding for ACARS applications (ADS-C, CPDLC, MIAM, OHMA, Media Advisory) and multi-block reassembly.
 
-~~bash
+```bash
 sudo apt install -y cmake build-essential pkg-config zlib1g-dev libxml2-dev libjansson-dev
 cd ~
 git clone https://github.com/szpajder/libacars.git
 cd libacars && mkdir build && cd build
 cmake .. && make -j$(nproc) && sudo make install && sudo ldconfig
 cd ~
-~~
+```
 
 After `cmake ..`, check the configuration summary: `zlib`, `libxml2`, and `jansson` should all show `enabled: TRUE`.
 
 Verify the installation:
 
-~~bash
+```bash
 pkg-config --modversion libacars-2
-~~
+```
 
 ### 2. `dumpvdl2`
 
 Install the `dumpvdl2` dependencies and build from source:
 
-~~bash
+```bash
 sudo apt install -y libglib2.0-dev librtlsdr-dev libsqlite3-dev
 cd ~
 git clone https://github.com/szpajder/dumpvdl2.git
 cd dumpvdl2 && mkdir build && cd build
 cmake .. && make -j$(nproc) && sudo make install && sudo ldconfig
 cd ~
-~~
+```
 
 *(Optional: install `libzmq3-dev` and `libprotobuf-c-dev` before running `cmake ..` if you also want ZeroMQ or binary raw output support in `dumpvdl2`.)*
 
 Verify the installation:
 
-~~bash
+```bash
 /usr/local/bin/dumpvdl2 --version
-~~
+```
 
 ---
 
@@ -122,24 +122,24 @@ Verify the installation:
 
 Clone the dashboard repository:
 
-~~bash
+```bash
 cd ~
 git clone https://github.com/anthonyborriello/vdl2-pi-dashboard.git vdl2
 cd vdl2
-~~
+```
 
 ### Download enrichment databases (recommended)
 
 **VDL2 Ground Stations (`VDL2_Ground_Stations.txt`):**
-~~bash
+```bash
 curl -sL https://raw.githubusercontent.com/xoolive/datalink/main/VDL2_Ground_Stations.txt -o VDL2_Ground_Stations.txt
-~~
+```
 
 **BaseStation Aircraft Database (`BaseStation.sqb`):**
-~~bash
+```bash
 wget https://github.com/varnav/BaseStation.sqb/releases/download/latest/BaseStation.sqb.tar.xz
 tar xf BaseStation.sqb.tar.xz && rm -f BaseStation.sqb.tar.xz
-~~
+```
 
 Both files are read-only and optional — if missing, the dashboard runs normally without station/aircraft enrichment.
 
@@ -149,7 +149,7 @@ Both files are read-only and optional — if missing, the dashboard runs normall
 
 By default, `reader()` inside `vdl2_dashboard.py` launches `dumpvdl2` on RTL-SDR device `0` with the standard European VDL2 channels:
 
-~~python
+```python
 cmd = [
     "/usr/local/bin/dumpvdl2",
     "--rtlsdr", "0",
@@ -160,7 +160,7 @@ cmd = [
     "136875000",
     "136975000",
 ]
-~~
+```
 
 > **Frequencies:** Adjust the channel list in `vdl2_dashboard.py` for your region (e.g., `136.650`, `136.800`, `136.975` MHz in North America). You can also add `--gain <dB>`, `--correction <ppm>`, or `--max-ppm <ppm>` if needed.
 
@@ -170,33 +170,33 @@ cmd = [
 
 ### Manual start
 
-~~bash
+```bash
 cd ~/vdl2
 python3 -u vdl2_dashboard.py
-~~
+```
 
 Or run in the background with `nohup`:
 
-~~bash
+```bash
 cd ~/vdl2
 nohup python3 -u vdl2_dashboard.py > vdl2.log 2>&1 &
-~~
+```
 
 Then open your browser at:
 
-~~text
+```text
 http://<your-pi-ip>:5000
-~~
+```
 
 ### Running as a `systemd` service
 
 Create the service file:
 
-~~bash
+```bash
 sudo nano /etc/systemd/system/vdl2-dashboard.service
-~~
+```
 
-~~ini
+```ini
 [Unit]
 Description=VDL2 Monitor Dashboard
 After=network.target
@@ -210,33 +210,33 @@ User=pi
 
 [Install]
 WantedBy=multi-user.target
-~~
+```
 
 Enable and start the service:
 
-~~bash
+```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now vdl2-dashboard
-~~
+```
 
 Check status or logs:
 
-~~bash
+```bash
 sudo systemctl status vdl2-dashboard
 journalctl -u vdl2-dashboard -f
-~~
+```
 
 ### Alternative: start on boot with `crontab`
 
-~~bash
+```bash
 crontab -e
-~~
+```
 
 Add at the bottom:
 
-~~cron
+```cron
 @reboot sleep 60 && cd /home/pi/vdl2 && /usr/bin/python3 -u /home/pi/vdl2/vdl2_dashboard.py >> /home/pi/vdl2/vdl2.log 2>&1
-~~
+```
 
 ---
 
@@ -262,18 +262,18 @@ Add at the bottom:
 
 Messages are stored in daily SQLite databases organized by month:
 
-~~text
+```text
 vdl2_db/
 └── 2026-12/
     ├── 2026-12-14.db
     ├── 2026-12-15.db
     ├── 2026-12-15.db-wal    ← WAL journal (normal, safe)
     └── 2026-12-15.db-shm    ← shared memory (normal, safe)
-~~
+```
 
 ### Schema
 
-~~sql
+```sql
 CREATE TABLE messages (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
     ts              INTEGER,
@@ -294,7 +294,7 @@ CREATE TABLE messages (
     raw             TEXT,
     has_msg         INTEGER DEFAULT 0
 );
-~~
+```
 
 ---
 
