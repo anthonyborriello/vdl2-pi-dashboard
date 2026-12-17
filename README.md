@@ -1,6 +1,6 @@
 # ✈ vdl2-pi-dashboard
 
-A lightweight, real-time VDL2 monitoring station — Flask, SQLite, and Server-Sent Events (SSE), zero bloat.
+A lightweight, real-time VDL2 monitoring station — Flask, SQLite, and Server-Sent Events (SSE).
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue)
 ![Flask](https://img.shields.io/badge/Flask-Web%20UI-green)
